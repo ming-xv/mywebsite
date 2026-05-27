@@ -1,0 +1,163 @@
+/* 全局样式重置 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f0f8ff;
+  font-family: "微软雅黑", "Microsoft YaHei", sans-serif;
+  text-align: center;
+  padding-top: 100px;
+}
+
+/* ========== 全局页面缩放（所有页面生效） ========== */
+html {
+  transform: scale(0.9);
+  /* 缩小到90%，可自定义：0.8=缩小20%、0.95=缩小5% */
+  transform-origin: top left;
+  /* 固定左上角缩放，避免页面偏移 */
+  overflow-x: hidden;
+  /* 隐藏横向滚动条 */
+  height: 100%;
+  width: calc(100% / 0.9);
+  /* 反向计算宽度，修复右侧留白（数值和scale一致） */
+}
+
+/* 移动端适配：取消缩放，避免内容过小 */
+@media (max-width: 768px) {
+  html {
+    transform: scale(1);
+    /* 移动端恢复原尺寸 */
+    width: 100%;
+    /* 重置宽度 */
+  }
+}
+
+
+/* 其他全局样式... */
+/* 导航栏容器 - 基础布局 */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  padding: 20px 0;
+  box-shadow: 0 2px 15px rgba(123, 44, 191, 0.08);
+  z-index: 999;
+}
+
+/* 导航列表 - 横向排列（电脑端） */
+.nav-list {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  /* 加大间距更舒展 */
+}
+
+/* 导航项核心样式 - 新配色+动画基础 */
+.nav-item a {
+  text-decoration: none;
+  /* 主色：柔和紫（替换原深紫，更高级） */
+  color: #7B2CBF;
+  font-size: 28px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 12px;
+  position: relative;
+  /* 所有动画统一过渡，丝滑不卡顿 */
+  transition: all 0.4s cubic-bezier(0.39, 0.575, 0.565, 1);
+  /* 防止文字模糊 */
+  display: inline-block;
+}
+
+/* 1. 悬浮渐变背景+文字变白+发光 */
+.nav-item a:hover {
+  color: #fff;
+  /* 紫蓝渐变背景 */
+  background: linear-gradient(135deg, #7B2CBF 0%, #5A189A 100%);
+  /* 轻微上移+缩放 */
+  transform: translateY(-3px) scale(1.05);
+  /* 外发光阴影，增强立体感 */
+  box-shadow: 0 8px 20px rgba(123, 44, 191, 0.3);
+  /* 文字轻微发光 */
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* 2. 底部滑入下划线动画（悬浮时出现） */
+.nav-item a::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  /* 浅紫下划线 */
+  background: #E0AAFF;
+  border-radius: 3px;
+  /* 下划线动画独立控制，更丝滑 */
+  transition: width 0.4s ease;
+}
+
+.nav-item a:hover::after {
+  width: 100%;
+  /* 悬浮时下划线从左到右滑满 */
+}
+
+/* 3. 点击回弹效果（按下时缩小） */
+.nav-item a:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 4px 10px rgba(123, 44, 191, 0.2);
+}
+
+/* 当前页面高亮（可选，比如首页） */
+.nav-item a.active {
+  color: #fff;
+  background: linear-gradient(135deg, #7B2CBF 0%, #5A189A 100%);
+  box-shadow: 0 4px 15px rgba(123, 44, 191, 0.2);
+}
+
+/* 页面内容区 */
+.content {
+  margin-top: 50px;
+}
+
+h1,
+h2 {
+  /* 标题和导航主色统一 */
+  color: #7B2CBF;
+  font-size: 36px;
+  margin-bottom: 30px;
+}
+
+p {
+  font-size: 18px;
+  color: #333;
+  line-height: 1.8;
+}
+
+/* 手机端适配 - 竖向排列 */
+@media (max-width: 768px) {
+  .nav-list {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .header {
+    padding: 15px 0;
+  }
+
+  .nav-item a {
+    font-size: 24px;
+    padding: 8px 16px;
+  }
+
+  body {
+    padding-top: 220px;
+  }
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>关于我 - 我的个人网站</title>
+  <style>
+    /* ========== 新增：页面整体缩小样式（核心） ========== */
+    html {
+      transform: scale(0.9);
+      /* 缩小到90%，可改0.8/0.95等 */
+      transform-origin: top left;
+      /* 固定左上角缩放，避免偏移 */
+      overflow-x: hidden;
+      /* 隐藏横向滚动条 */
+      height: 100%;
+      width: calc(100% / 0.9);
+      /* 反向计算宽度，修复右侧留白 */
+    }
+
+    /* ========== 原有样式（保留不变） ========== */
+    /* 关于页专属样式，与全局/首页风格统一 */
+    .about-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .about-title {
+      font-size: 40px;
+      color: #7B2CBF;
+      margin-bottom: 40px;
+      position: relative;
+      display: inline-block;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    .about-title::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 4px;
+      background: #7B2CBF;
+      border-radius: 2px;
+    }
+
+    .info-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 40px;
+      box-shadow: 0 8px 24px rgba(123, 44, 191, 0.06);
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(123, 44, 191, 0.1);
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+      font-size: 20px;
+      color: #333;
+    }
+
+    .info-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-icon {
+      font-size: 28px;
+      color: #7B2CBF;
+      margin-right: 20px;
+      width: 40px;
+      text-align: center;
+    }
+
+    /* 新增：跳转按钮样式 */
+    .learn-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 25px;
+      background: linear-gradient(135deg, #7B2CBF 0%, #5A189A 100%);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(123, 44, 191, 0.2);
+    }
+
+    .learn-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(123, 44, 191, 0.3);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      /* 移动端适配：取消缩放（避免双重缩放导致过小） */
+      html {
+        transform: scale(1);
+        width: 100%;
+      }
+
+      .about-title {
+        font-size: 32px;
+      }
+
+      .info-card {
+        padding: 25px;
+      }
+
+      .info-item {
+        font-size: 18px;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .info-icon {
+        margin-right: 0;
+        margin-bottom: 5px;
+      }
+
+      .learn-btn {
+        font-size: 16px;
+        padding: 8px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <ul class="nav-list">
+      <li class="nav-item"><a href="index.html">首页</a></li>
+      <li class="nav-item"><a href="about.html" class="active">关于我</a></li>
+      <li class="nav-item"><a href="projects.html">作品展示</a></li>
+      <li class="nav-item"><a href="contact.html">联系方式</a></li>
+    </ul>
+  </header>
+
+  <div class="content">
+    <div class="about-container">
+      <h2 class="about-title">关于我</h2>
+
+      <!-- 个人信息卡片 -->
+      <div class="info-card">
+        <div class="info-item">
+          <span class="info-icon">👤</span>
+          <span>姓名：XXX</span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">💻</span>
+          <span>技能：HTML/CSS/JavaScript 新手</span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">❤️</span>
+          <span>爱好：编程、学习、分享</span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🎯</span>
+          <span>目标：成为一名优秀的前端开发者</span>
+        </div>
+      </div>
+
+      <!-- 新增：学习历程跳转按钮 -->
+      <div style="animation: fadeInUp 1s ease 0.6s both;">
+        <h3 style="font-size: 26px; color: #7B2CBF; margin-bottom: 20px;">我的学习历程</h3>
+        <a href="learning.html" class="learn-btn">查看我的学习历程</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

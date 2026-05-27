@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>首页 - 我的个人网站</title>
+  <style>
+    /* 首页专属样式 */
+    .home-banner {
+      padding: 80px 20px;
+      margin-bottom: 40px;
+      background: linear-gradient(135deg, #f0f8ff 0%, #f9f0ff 100%);
+      border-radius: 20px;
+      max-width: 1200px;
+      margin: 0 auto 50px;
+      box-shadow: 0 8px 24px rgba(123, 44, 191, 0.05);
+    }
+
+    .home-title {
+      font-size: 48px;
+      color: #7B2CBF;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      animation: fadeInUp 1s ease;
+    }
+
+    .home-subtitle {
+      font-size: 22px;
+      color: #555;
+      margin-bottom: 30px;
+      font-weight: 400;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    /* 个人标签样式 */
+    .tag-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 40px;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    .tag-item {
+      padding: 8px 20px;
+      background: #fff;
+      border: 2px solid #7B2CBF;
+      color: #7B2CBF;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .tag-item:hover {
+      background: #7B2CBF;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* 行动按钮组 */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s ease 0.6s both;
+    }
+
+    .home-btn {
+      padding: 12px 30px;
+      font-size: 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      /* 去掉a标签下划线 */
+      display: inline-block;
+      /* 保证按钮样式生效 */
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7B2CBF 0%, #5A189A 100%);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(123, 44, 191, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(123, 44, 191, 0.3);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: #7B2CBF;
+      border: 2px solid #7B2CBF;
+    }
+
+    .btn-outline:hover {
+      background: #f9f0ff;
+      transform: translateY(-3px);
+    }
+
+    /* 首页特色模块 */
+    .home-feature {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      animation: fadeInUp 1s ease 0.8s both;
+    }
+
+    .feature-title {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 30px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .feature-title::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #7B2CBF;
+      border-radius: 2px;
+    }
+
+    .feature-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card-item {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      /* 鼠标变手型，提示可点击 */
+    }
+
+    .card-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(123, 44, 191, 0.1);
+    }
+
+    .card-icon {
+      font-size: 40px;
+      color: #7B2CBF;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .card-desc {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* 渐入动画 */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 手机端适配 */
+    @media (max-width: 768px) {
+      .home-title {
+        font-size: 36px;
+      }
+
+      .home-subtitle {
+        font-size: 18px;
+      }
+
+      .feature-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 导航栏（修正作品展示跳转路径） -->
+  <header class="header">
+    <ul class="nav-list">
+      <li class="nav-item"><a href="index.html" class="active">首页</a></li>
+      <li class="nav-item"><a href="about.html">关于我</a></li>
+      <li class="nav-item"><a href="projects.html">作品展示</a></li>
+      <li class="nav-item"><a href="contact.html">联系方式</a></li>
+    </ul>
+  </header>
+
+  <!-- 首页核心内容 -->
+  <main class="content">
+    <!-- 1. 欢迎横幅模块 -->
+    <section class="home-banner">
+      <h1 class="home-title">你好，我是一名前端学习者 👋</h1>
+      <p class="home-subtitle">专注于HTML/CSS/JavaScript学习，打造属于自己的个人网站</p>
+
+      <!-- 个人标签 -->
+      <div class="tag-list">
+        <span class="tag-item">前端新手</span>
+        <span class="tag-item">持续学习</span>
+        <span class="tag-item">热爱编程</span>
+        <span class="tag-item">个人成长</span>
+        <span class="tag-item">网页制作</span>
+      </div>
+
+      <!-- 行动按钮（跳转修正） -->
+      <div class="btn-group">
+        <a href="about.html" class="home-btn btn-primary">了解我的故事</a>
+        <a href="projects.html" class="home-btn btn-outline">查看我的作品</a>
+      </div>
+    </section>
+
+    <!-- 2. 首页特色模块（跳转修正） -->
+    <section class="home-feature">
+      <h2 class="feature-title">我的网站亮点</h2>
+      <div class="feature-card">
+        <!-- 卡片1：纯手写代码 → 跳转到作品展示 -->
+        <div class="card-item" onclick="location.href='projects.html'">
+          <div class="card-icon">✍️</div>
+          <h3 class="card-title">纯手写代码</h3>
+          <p class="card-desc">从0开始编写HTML/CSS/JavaScript，不依赖任何模板，每一行代码都凝聚学习的心血。</p>
+        </div>
+
+        <!-- 卡片2：适配所有设备 → 跳转到作品展示 -->
+        <div class="card-item" onclick="location.href='projects.html'">
+          <div class="card-icon">📱</div>
+          <h3 class="card-title">适配所有设备</h3>
+          <p class="card-desc">网站支持电脑、平板、手机等不同尺寸屏幕，无论用什么设备访问，都有舒适的浏览体验。</p>
+        </div>
+
+        <!-- 卡片3：丰富动画效果 → 跳转到作品展示 -->
+        <div class="card-item" onclick="location.href='projects.html'">
+          <div class="card-icon">✨</div>
+          <h3 class="card-title">丰富动画效果</h3>
+          <p class="card-desc">导航栏悬浮动画、页面渐入效果、按钮交互反馈，让静态网页变得生动有趣。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

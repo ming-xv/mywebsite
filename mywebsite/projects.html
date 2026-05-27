@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>作品展示 - 我的个人网站</title>
+  <style>
+    /* 作品页专属样式，与关于页风格统一 */
+    .projects-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .projects-title {
+      font-size: 40px;
+      color: #7B2CBF;
+      margin-bottom: 40px;
+      position: relative;
+      display: inline-block;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    .projects-title::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 4px;
+      background: #7B2CBF;
+      border-radius: 2px;
+    }
+
+    /* 作品列表布局 */
+    .projects-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    /* 作品卡片样式（与info-card风格统一） */
+    .project-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 8px 24px rgba(123, 44, 191, 0.06);
+      transition: all 0.3s ease;
+      animation: fadeInUp 1s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* 每个卡片不同的动画延迟，更有层次感 */
+    .project-card:nth-child(1) {
+      animation-delay: 0.4s;
+    }
+
+    .project-card:nth-child(2) {
+      animation-delay: 0.6s;
+    }
+
+    .project-card:nth-child(3) {
+      animation-delay: 0.8s;
+    }
+
+    .project-card:nth-child(4) {
+      animation-delay: 1s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(123, 44, 191, 0.1);
+    }
+
+    /* 作品图片容器 */
+    .project-img {
+      width: 100%;
+      height: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover .project-img img {
+      transform: scale(1.05);
+    }
+
+    /* 作品信息 */
+    .project-name {
+      font-size: 24px;
+      color: #7B2CBF;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .project-desc {
+      font-size: 18px;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex: 1;
+      /* 让描述占满剩余空间，按钮始终在底部 */
+    }
+
+    .project-tech {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 20px;
+      padding: 8px 12px;
+      background: rgba(123, 44, 191, 0.05);
+      border-radius: 8px;
+    }
+
+    /* 作品按钮（与learn-btn风格统一） */
+    .project-btn {
+      display: inline-block;
+      padding: 10px 25px;
+      background: linear-gradient(135deg, #7B2CBF 0%, #5A189A 100%);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(123, 44, 191, 0.2);
+      text-align: center;
+    }
+
+    .project-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(123, 44, 191, 0.3);
+    }
+
+    /* 空作品提示（可选） */
+    .empty-tip {
+      font-size: 20px;
+      color: #666;
+      text-align: center;
+      padding: 50px 0;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    /* 复用about页的动画 */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 响应式适配（与about页逻辑一致） */
+    @media (max-width: 768px) {
+      .projects-title {
+        font-size: 32px;
+      }
+
+      .projects-list {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .project-card {
+        padding: 25px;
+      }
+
+      .project-name {
+        font-size: 22px;
+      }
+
+      .project-desc {
+        font-size: 16px;
+      }
+
+      .project-tech {
+        font-size: 14px;
+      }
+
+      .project-btn {
+        font-size: 16px;
+        padding: 8px 20px;
+      }
+
+      .project-img {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <ul class="nav-list">
+      <li class="nav-item"><a href="index.html">首页</a></li>
+      <li class="nav-item"><a href="about.html">关于我</a></li>
+      <li class="nav-item"><a href="projects.html" class="active">作品展示</a></li>
+      <li class="nav-item"><a href="contact.html">联系方式</a></li>
+    </ul>
+  </header>
+
+  <div class="content">
+    <div class="projects-container">
+      <h2 class="projects-title">我的作品展示</h2>
+
+      <!-- 作品列表 -->
+      <div class="projects-list">
+        <!-- 作品1：个人简历页面 -->
+        <div class="project-card">
+          <div class="project-img">
+            <img src="https://picsum.photos/600/400?random=1" alt="个人简历页面">
+          </div>
+          <h3 class="project-name">个人简历页面</h3>
+          <p class="project-desc">基于HTML和CSS制作的响应式个人简历页面，适配PC端和移动端，排版简洁清晰，突出个人信息和技能展示。</p>
+          <div class="project-tech">技术栈：HTML5、CSS3、响应式布局</div>
+          <a href="#" class="project-btn">查看演示</a>
+        </div>
+
+        <!-- 作品2：简易计算器 -->
+        <div class="project-card">
+          <div class="project-img">
+            <img src="https://picsum.photos/600/400?random=2" alt="简易计算器">
+          </div>
+          <h3 class="project-name">简易计算器</h3>
+          <p class="project-desc">使用JavaScript实现的网页版计算器，支持加减乘除四则运算，界面仿原生计算器设计，交互流畅。</p>
+          <div class="project-tech">技术栈：HTML5、CSS3、JavaScript</div>
+          <a href="#" class="project-btn">查看演示</a>
+        </div>
+
+        <!-- 作品3：待办事项清单 -->
+        <div class="project-card">
+          <div class="project-img">
+            <img src="https://picsum.photos/600/400?random=3" alt="待办事项清单">
+          </div>
+          <h3 class="project-name">待办事项清单</h3>
+          <p class="project-desc">实现添加、删除、标记完成待办事项的功能，数据存储在本地缓存，刷新页面后数据不丢失。</p>
+          <div class="project-tech">技术栈：HTML5、CSS3、JavaScript、localStorage</div>
+          <a href="#" class="project-btn">查看演示</a>
+        </div>
+
+        <!-- 作品4：相册展示页面 -->
+        <div class="project-card">
+          <div class="project-img">
+            <img src="https://picsum.photos/600/400?random=4" alt="相册展示页面">
+          </div>
+          <h3 class="project-name">相册展示页面</h3>
+          <p class="project-desc">带图片预览和轮播效果的相册页面，点击图片可查看大图，支持手动切换和自动轮播，过渡动画流畅。</p>
+          <div class="project-tech">技术栈：HTML5、CSS3、JavaScript、CSS动画</div>
+          <a href="#" class="project-btn">查看演示</a>
+        </div>
+      </div>
+
+      <!-- 若暂无作品，可替换为以下空提示（删除上面的projects-list即可）
+      <div class="empty-tip">
+        暂无作品展示，正在努力学习和创作中...
+      </div>
+      -->
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
